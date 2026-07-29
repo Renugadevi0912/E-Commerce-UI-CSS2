@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | E-Commerce Store</title>
+
+    <!-- ================================
+         INTERNAL CSS
+    ================================= -->
+
+    <style>
+
+        /* ================================
+           GLOBAL STYLES
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            /* Light background instead of white */
+            background-color: #f4f1fb;
+
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        header {
+            /* Light lavender background */
+            background-color: #eee9f8;
+
+            box-shadow: 0 3px 15px rgba(75, 50, 100, 0.10);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 75px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #2e2440;
+        }
+
+        .logo span {
+            color: #7c3aed;
+        }
+
+        .nav-links {
+            display: flex;
+
+            list-style: none;
+
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #514866;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #7c3aed;
+        }
+
+        .nav-icons {
+            display: flex;
+
+            gap: 18px;
+
+            font-size: 20px;
+        }
+
+        .nav-icons a {
+            transition: 0.3s;
+        }
+
+        .nav-icons a:hover {
+            color: #7c3aed;
+        }
+
+
+        /* ================================
+           HERO SECTION
+        ================================= */
+
+        .hero {
+            min-height: 430px;
+
+            background:
+                linear-gradient(
+                    rgba(35, 25, 55, 0.68),
+                    rgba(35, 25, 55, 0.68)
+                ),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+
+            padding: 30px;
+        }
+
+        .hero-content span {
+            display: inline-block;
+
+            background-color: #8b5cf6;
+
+            padding: 8px 20px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 18px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+
+            line-height: 1.2;
+
+            margin-bottom: 18px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+
+            color: #f1ecf8;
+
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+
+            background-color: #8b5cf6;
+
+            color: white;
+
+            padding: 13px 28px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            background-color: #6d28d9;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* ================================
+           PRODUCTS SECTION
+        ================================= */
+
+        .products-section {
+
+            /* Light warm background */
+            background-color: #faf7f2;
+
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+
+            margin-bottom: 10px;
+
+            color: #302640;
+        }
+
+        .section-title p {
+            color: #756d80;
+        }
+
+
+        /* ================================
+           PRODUCT GRID
+        ================================= */
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* ================================
+           PRODUCT CARD
+        ================================= */
+
+        .product-card {
+
+            /* Soft cream background */
+            background-color: #fffaf4;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            border: 1px solid #eee5d9;
+
+            box-shadow:
+                0 5px 20px
+                rgba(75, 50, 100, 0.07);
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(75, 50, 100, 0.15);
+        }
+
+
+        /* ================================
+           PRODUCT IMAGE
+        ================================= */
+
+        .product-image {
+            height: 270px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            background-color: #f0eaf7;
+        }
+
+        .product-image img {
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.5s ease;
+        }
+
+        .product-card:hover
+        .product-image img {
+            transform: scale(1.08);
+        }
+
+
+        /* ================================
+           BADGES
+        ================================= */
+
+        .badge {
+            position: absolute;
+
+            top: 15px;
+
+            left: 15px;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            color: white;
+
+            z-index: 2;
+        }
+
+        .sale {
+            background-color: #ef4444;
+        }
+
+        .new {
+            background-color: #10b981;
+        }
+
+        .bestseller {
+            background-color: #f59e0b;
+        }
+
+        .discount {
+            position: absolute;
+
+            top: 15px;
+
+            right: 15px;
+
+            background-color: #fffaf4;
+
+            color: #ef4444;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            z-index: 2;
+        }
+
+
+        /* ================================
+           WISHLIST BUTTON
+        ================================= */
+
+        .wishlist {
+            position: absolute;
+
+            right: 15px;
+
+            bottom: 15px;
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 50%;
+
+            background-color: #fffaf4;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+
+            box-shadow:
+                0 3px 10px
+                rgba(0, 0, 0, 0.15);
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            z-index: 2;
+        }
+
+        .wishlist:hover {
+            background-color: #7c3aed;
+
+            color: white;
+
+            transform: scale(1.1);
+        }
+
+
+        /* ================================
+           PRODUCT DETAILS
+        ================================= */
+
+        .product-details {
+            padding: 22px;
+        }
+
+        .product-category {
+            color: #7c3aed;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .product-details h3 {
+            font-size: 19px;
+
+            margin: 8px 0;
+
+            color: #302640;
+        }
+
+        .product-details p {
+            color: #756d80;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* ================================
+           STAR RATING
+        ================================= */
+
+        .rating {
+            color: #f59e0b;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .rating span {
+            color: #9b93a5;
+
+            margin-left: 5px;
+
+            font-size: 12px;
+        }
+
+
+        /* ================================
+           PRICE
+        ================================= */
+
+        .price-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 18px;
+        }
+
+        .current-price {
+            font-size: 22px;
+
+            font-weight: bold;
+
+            color: #302640;
+        }
+
+        .old-price {
+            font-size: 14px;
+
+            color: #9b93a5;
+
+            text-decoration: line-through;
+        }
+
+
+        /* ================================
+           ADD TO CART BUTTON
+        ================================= */
+
+        .cart-btn {
+            width: 100%;
+
+            border: none;
+
+            background-color: #302640;
+
+            color: white;
+
+            padding: 12px;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #7c3aed;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ================================
+           OFFER BANNER
+        ================================= */
+
+        .offer-section {
+            background-color: #f4f1fb;
+
+            padding: 70px 0;
+        }
+
+        .offer-banner {
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #4f46e5
+                );
+
+            border-radius: 18px;
+
+            padding: 45px;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        .offer-banner h2 {
+            font-size: 32px;
+
+            margin-bottom: 10px;
+        }
+
+        .offer-banner p {
+            color: #ede9fe;
+        }
+
+        .offer-btn {
+            background-color: #fffaf4;
+
+            color: #6d28d9;
+
+            padding: 13px 25px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+            transition: 0.3s;
+        }
+
+        .offer-btn:hover {
+            transform: scale(1.05);
+
+            background-color: white;
+        }
+
+
+        /* ================================
+           FOOTER
+        ================================= */
+
+        footer {
+            background-color: #241c32;
+
+            color: #d9d1e3;
+
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr 1.5fr;
+
+            gap: 40px;
+
+            margin-bottom: 35px;
+        }
+
+        .footer-column h3 {
+            color: #ffffff;
+
+            margin-bottom: 15px;
+        }
+
+        .footer-column p {
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            max-width: 350px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 9px;
+        }
+
+        .footer-links a {
+            color: #c7bdd4;
+
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #c4b5fd;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 11px;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+        .contact-info a {
+            color: #c7bdd4;
+
+            transition: 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #c4b5fd;
+        }
+
+        .copyright {
+            border-top: 1px solid #41364f;
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            color: #a99eb6;
+        }
+
+
+        /* ================================
+           TABLET RESPONSIVE
+        ================================= */
+
+        @media (max-width: 1000px) {
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 44px;
+            }
+
+        }
+
+
+        /* ================================
+           SMALL TABLET
+        ================================= */
+
+        @media (max-width: 750px) {
+
+            .navbar {
+                flex-wrap: wrap;
+
+                padding: 18px 0;
+            }
+
+            .nav-links {
+                order: 3;
+
+                width: 100%;
+
+                justify-content: center;
+
+                flex-wrap: wrap;
+            }
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .offer-banner {
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+        }
+
+
+        /* ================================
+           MOBILE RESPONSIVE
+        ================================= */
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .products-section {
+                padding: 50px 0;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .offer-banner {
+                padding: 30px 20px;
+            }
+
+            .offer-banner h2 {
+                font-size: 26px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-icons {
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================
+         HEADER
+    ================================= -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                Shop<span>Ease</span>
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#products">
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#offers">
+                        Offers
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contact">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <div class="nav-icons">
+
+                <a href="#">
+                    🔍
+                </a>
+
+                <a href="#">
+                    ♡
+                </a>
+
+                <a href="#">
+                    🛒
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================
+         HERO SECTION
+    ================================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span>
+                NEW COLLECTION 2026
+            </span>
+
+            <h1>
+                Discover Your
+                Perfect Style
+            </h1>
+
+            <p>
+                Explore our latest collection of fashion,
+                accessories and lifestyle products
+                carefully selected for you.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                Shop Now →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         PRODUCTS SECTION
+    ================================= -->
+
+    <section class="products-section" id="products">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Trending Products
+                </h2>
+
+                <p>
+                    Discover our most popular products
+                    selected especially for you.
+                </p>
+
+            </div>
+
+
+            <div class="product-grid">
+
+
+                <!-- PRODUCT 1 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge sale">
+                            SALE
+                        </span>
+
+                        <span class="discount">
+                            -25%
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+                            alt="Premium Running Shoes"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Footwear
+                        </span>
+
+                        <h3>
+                            Premium Running Shoes
+                        </h3>
+
+                        <p>
+                            Comfortable and stylish running
+                            shoes designed for everyday use.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span>
+                                (128 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $89
+                            </span>
+
+                            <span class="old-price">
+                                $119
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge new">
+                            NEW
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+                            alt="Classic Leather Handbag"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Accessories
+                        </span>
+
+                        <h3>
+                            Classic Leather Handbag
+                        </h3>
+
+                        <p>
+                            Elegant handcrafted handbag with
+                            a premium modern design.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span>
+                                (96 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $129
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 3 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge bestseller">
+                            BESTSELLER
+                        </span>
+
+                        <span class="discount">
+                            -20%
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
+                            alt="Premium Cotton T-Shirt"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Fashion
+                        </span>
+
+                        <h3>
+                            Premium Cotton T-Shirt
+                        </h3>
+
+                        <p>
+                            Soft and comfortable cotton t-shirt
+                            suitable for every occasion.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★☆
+                            <span>
+                                (214 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $39
+                            </span>
+
+                            <span class="old-price">
+                                $49
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 4 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge new">
+                            NEW
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+                            alt="Smart Fitness Watch"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Electronics
+                        </span>
+
+                        <h3>
+                            Smart Fitness Watch
+                        </h3>
+
+                        <p>
+                            Track your daily activity, health
+                            and fitness goals with ease.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span>
+                                (75 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $159
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 5 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge sale">
+                            SALE
+                        </span>
+
+                        <span class="discount">
+                            -30%
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                            alt="Wireless Headphones"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Electronics
+                        </span>
+
+                        <h3>
+                            Wireless Headphones
+                        </h3>
+
+                        <p>
+                            Experience high-quality sound with
+                            comfortable wireless headphones.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span>
+                                (189 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $69
+                            </span>
+
+                            <span class="old-price">
+                                $99
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 6 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge bestseller">
+                            BESTSELLER
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523779917675-b6ed3a42a561?auto=format&fit=crop&w=800&q=80"
+                            alt="Premium Sunglasses"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Accessories
+                        </span>
+
+                        <h3>
+                            Premium Sunglasses
+                        </h3>
+
+                        <p>
+                            Stylish sunglasses with a modern
+                            design and UV protection.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★☆
+                            <span>
+                                (142 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $59
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 7 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge new">
+                            NEW
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+                            alt="Urban Street Sneakers"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Fashion
+                        </span>
+
+                        <h3>
+                            Urban Street Sneakers
+                        </h3>
+
+                        <p>
+                            Trendy sneakers designed for modern
+                            everyday street style.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                            <span>
+                                (86 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $79
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 8 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge sale">
+                            SALE
+                        </span>
+
+                        <span class="discount">
+                            -15%
+                        </span>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+                            alt="Everyday Travel Backpack"
+                        >
+
+                        <div class="wishlist">
+                            ♡
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            Travel
+                        </span>
+
+                        <h3>
+                            Everyday Travel Backpack
+                        </h3>
+
+                        <p>
+                            Spacious and durable backpack for
+                            travel, work and everyday adventures.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★☆
+                            <span>
+                                (104 Reviews)
+                            </span>
+                        </div>
+
+                        <div class="price-area">
+
+                            <span class="current-price">
+                                $68
+                            </span>
+
+                            <span class="old-price">
+                                $80
+                            </span>
+
+                        </div>
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         OFFER BANNER
+    ================================= -->
+
+    <section
+        class="offer-section"
+        id="offers"
+    >
+
+        <div class="container">
+
+            <div class="offer-banner">
+
+                <div>
+
+                    <h2>
+                        Summer Sale Is Here!
+                    </h2>
+
+                    <p>
+                        Get up to 50% off on selected products.
+                        Limited time offer.
+                    </p>
+
+                </div>
+
+                <a
+                    href="#products"
+                    class="offer-btn"
+                >
+                    Explore Offers →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer id="contact">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <!-- SHOP INFORMATION -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        ShopEase
+                    </h3>
+
+                    <p>
+                        Your trusted online destination for
+                        fashion, accessories, electronics and
+                        lifestyle products. We bring quality
+                        products and modern styles directly
+                        to your doorstep.
+                    </p>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        Quick Links
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#home">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#products">
+                                Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#offers">
+                                Offers
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CUSTOMER CARE -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        Customer Care
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#">
+                                Help Center
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Shipping & Delivery
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Returns & Refunds
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        Contact ShopEase
+                    </h3>
+
+                    <ul class="contact-info">
+
+                        <li>
+                            📧
+                            <a href="mailto:support@shopease.com">
+                                shopease@gmail.com
+                            </a>
+                        </li>
+
+                        <li>
+                            📞
+                            <a href="tel:91+9488494960">
+                                9488494960
+                                
+                            </a>
+                        </li>
+
+                        <li>
+                            📍
+                            123 Fashion Street,
+                            India, TamilNadu
+                        </li>
+
+                        <li>
+                            📸
+                            <a href="#">
+                                @ShopEaseOfficial
+                            </a>
+                        </li>
+
+                        <li>
+                            🕘
+                            Mon – Sat:
+                            9:00 AM – 7:00 PM
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="copyright">
+
+                © 2026 ShopEase.
+                All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>
